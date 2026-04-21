@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ridiculous Input</title>
+  <style>* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #0d47ff, #2b73ff, #6ca8ff);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 60px 20px;
+}
+
+/* ── PANELS ── */
+.panel {
+  width: 500px;
+  max-width: 90%;
+  padding: 40px 30px;
+  text-align: center;
+  background: rgba(255,255,255,0.08);
+  border: 4px dashed yellow;
+  border-radius: 24px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.25);
+  animation: panelFloat 3s ease-in-out infinite;
+}
+
+.panel-dark {
+  background: rgba(0,0,0,0.55);
+  border-color: red;
+  animation: panelFloat 3.4s ease-in-out infinite;
+}
+
+.panel-green {
+  background: rgba(0,80,0,0.55);
+  border: 4px dashed lime;
+  animation: panelFloat 2.8s ease-in-out infinite;
+}
+
+/* ── INPUT LABEL TAG ── */
+.input-label-tag {
+  display: inline-block;
+  background: lime;
+  color: #111;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+.tag-red  { background: red; color: #fff; }
+.tag-dark { background: #111; color: lime; }
+
+/* ── HEADINGS ── */
+h1 {
+  font-size: 2.2rem;
+  color: white;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-shadow: 3px 3px 0px rgba(255,0,0,0.5);
+}
+.h1-red  { color: red;  text-shadow: 2px 2px 0 rgba(255,255,0,0.4); }
+.h1-dark { color: #111; text-shadow: none; }
+
+/* ── SUBTITLE ── */
+.subtitle {
+  color: #f2f2f2;
+  font-size: 1rem;
+  margin-bottom: 30px;
+  opacity: 0.8;
+  animation: flickerText 2s infinite;
+}
+.dark-sub { color: #111; animation: none; opacity: 0.75; }
+
+/* ── INPUT AREA ── */
+.input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+label {
+  color: #ffef7a;
+  font-size: 1rem;
+  transform: rotate(-2deg);
+  display: block;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 1.2rem;
+  border: 5px dotted red;
+  border-radius: 16px;
+  background: yellow;
+  color: #111;
+  outline: none;
+  box-shadow: 8px 8px 0px rgba(255,0,0,0.2);
+  animation: inputWobble 2s ease-in-out infinite;
+  transition: 0.3s;
+  caret-color: red;
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+  color: rgba(0,0,0,0.45);
+  font-style: italic;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  transform: scale(1.03) rotate(-1deg);
+  background: #fff37a;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.2);
+}
+
+/* ── PASSWORD REQUIREMENT ── */
+.requirement {
+  font-size: 0.9rem;
+  color: #ff4444;
+  font-weight: bold;
+  animation: textBlink 0.6s infinite alternate;
+  text-align: left;
+  padding-left: 4px;
+}
+
+/* ── SLIDER AREA ── */
+.slider-area {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.slider-track-wrap {
+  padding: 8px 0;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, red 0px, red 10px, yellow 10px, yellow 20px);
+  outline: none;
+  cursor: pointer;
+  animation: sliderShake 1.5s ease-in-out infinite;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  background: lime;
+  border: 3px solid #111;
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+.star-display {
+  font-size: 2.4rem;
+  color: yellow;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+  letter-spacing: 4px;
+  animation: starWobble 1s ease-in-out infinite;
+}
+
+.slider-label {
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+/* ── BUTTONS ── */
+button {
+  padding: 16px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 999px;
+  background: lime;
+  color: #111;
+  cursor: pointer;
+  box-shadow: 6px 6px 0px rgba(0,0,0,0.2);
+  transform: rotate(1deg);
+  transition: 0.2s;
+  animation: buttonBounce 1.8s ease-in-out infinite;
+}
+
+button:hover {
+  transform: scale(1.06) rotate(-2deg);
+  background: #b7ff00;
+}
+
+.btn-red {
+  background: red;
+  color: white;
+  animation: buttonBounce 1.4s ease-in-out infinite;
+}
+.btn-red:hover { background: #ff4444; }
+
+.btn-dark {
+  background: #111;
+  color: lime;
+  animation: buttonBounce 2.2s ease-in-out infinite;
+}
+.btn-dark:hover { background: #333; }
+
+/* ── MESSAGES ── */
+#message {
+  margin-top: 24px;
+  color: white;
+  font-size: 1rem;
+  opacity: 0.85;
+  animation: messageDrift 4s ease-in-out infinite;
+}
+
+.pw-msg {
+  margin-top: 16px;
+  color: #ff8888;
+  font-size: 0.95rem;
+  font-weight: bold;
+  min-height: 24px;
+}
+
+.rating-msg {
+  margin-top: 16px;
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: bold;
+  min-height: 24px;
+}
+
+.message-alert {
+  color: red !important;
+  font-size: 1.3rem !important;
+  font-weight: bold;
+  animation: textBlink 0.25s infinite alternate;
+}
+
+/* ── PROCESSING SCREEN ── */
+#processingScreen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100vh;
+  background: black;
+  color: red;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  animation: processingFlicker 0.35s infinite alternate;
+}
+
+#processingScreen h2 { font-size: 2rem; letter-spacing: 2px; }
+#processingScreen p  { font-size: 1.1rem; }
+
+/* ── POPUP ── */
+.hidden { display: none !important; }
+
+#popupAd {
+  position: fixed;
+  top: 25%; left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  padding: 20px;
+  background: yellow;
+  border: 6px solid red;
+  box-shadow: 0 0 30px rgba(255,0,0,0.4);
+  z-index: 999;
+  text-align: center;
+  animation: adFlash 0.4s infinite alternate;
+}
+
+#popupAd h2  { color: red; font-size: 1.6rem; margin-bottom: 10px; }
+#popupAd p   { color: black; margin-bottom: 15px; }
+#popupAd button {
+  padding: 10px 18px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+  animation: none;
+  transform: none;
+  border-radius: 4px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes inputWobble {
+  0%   { transform: translateX(0px) rotate(0deg); }
+  25%  { transform: translateX(-4px) rotate(-1deg); }
+  50%  { transform: translateX(4px) rotate(1deg); }
+  75%  { transform: translateX(-3px) rotate(-1deg); }
+  100% { transform: translateX(0px) rotate(0deg); }
+}
+
+@keyframes buttonBounce {
+  0%,100% { transform: translateY(0px) rotate(1deg); }
+  50%      { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes panelFloat {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes flickerText {
+  0%,100% { opacity: 0.8; }
+  50%      { opacity: 0.45; }
+}
+
+@keyframes messageDrift {
+  0%,100% { transform: translateX(0px); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+@keyframes textBlink {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.35; transform: scale(1.05); }
+}
+
+@keyframes adFlash {
+  0%   { transform: translateX(-50%) scale(1); }
+  100% { transform: translateX(-50%) scale(1.03); }
+}
+
+@keyframes processingFlicker {
+  0%   { opacity: 1; }
+  100% { opacity: 0.65; }
+}
+
+@keyframes sliderShake {
+  0%,100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-0.8deg) translateX(-2px); }
+  75%      { transform: rotate(0.8deg) translateX(2px); }
+}
+
+@keyframes starWobble {
+  0%,100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.1) rotate(-3deg); }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="panel">
+      <div class="input-label-tag">Input 01 — Text Field</div>
+      <h1>Put Something Here</h1>
+      <p class="subtitle">maybe the right words. maybe not.</p>
+      <div class="input-area">
+        <label for="badInput">Type... or whatever</label>
+        <input type="text" id="badInput" placeholder="say something useful?" />
+      </div>
+      <button id="submitBtn">Maybe Submit</button>
+      <p id="message">Waiting for a mistake.</p>
+    </div>
+    <div class="panel panel-dark">
+      <div class="input-label-tag tag-red">Input 02 — Password</div>
+      <h1 class="h1-red">Create a Password</h1>
+      <p class="subtitle">just follow the rules. they won't change. probably.</p>
+      <div class="input-area">
+        <label for="pwInput">At least 8 characters</label>
+        <input type="password" id="pwInput" placeholder="type carefully..." />
+        <p id="pwRequirement" class="requirement">● Must be at least 8 characters</p>
+      </div>
+      <button id="pwBtn" class="btn-red">Confirm Password</button>
+      <p id="pwMessage" class="pw-msg"></p>
+    </div>
+    <div class="panel panel-green">
+      <div class="input-label-tag tag-dark">Input 03 — Rating</div>
+      <h1 class="h1-dark">Rate Your Experience</h1>
+      <p class="subtitle dark-sub">drag to your honest rating. we dare you.</p>
+      <div class="slider-area">
+        <div class="slider-track-wrap">
+          <input type="range" id="ratingSlider" min="1" max="5" value="3" step="1" />
+        </div>
+        <div class="star-display" id="starDisplay">★★★☆☆</div>
+        <p class="slider-label" id="sliderLabel">3 / 5 — Acceptable, we guess.</p>
+      </div>
+      <button id="ratingBtn" class="btn-dark">Submit Rating</button>
+      <p id="ratingMsg" class="rating-msg"></p>
+    </div>
+  </div>
+  <div id="processingScreen" class="hidden">
+    <h2>PROCESSING INPUT...</h2>
+    <p>Analyzing user intent...</p>
+    <p>Scanning keywords...</p>
+    <p>Checking system stability...</p>
+  </div>
+  <div id="popupAd" class="hidden">
+    <h2>LIMITED OFFER</h2>
+    <p>Your input may qualify for a premium upgrade.</p>
+    <button id="closeAd">Close</button>
+  </div>
+  <script>
+var input = document.getElementById("badInput");
+var button = document.getElementById("submitBtn");
+var message = document.getElementById("message");
+var popupAd = document.getElementById("popupAd");
+var closeAd = document.getElementById("closeAd");
+var processingScreen = document.getElementById("processingScreen");
+
+input.addEventListener("input", function() {
+  var colors = ["red", "blue", "purple", "lime", "orange", "hotpink"];
+  input.style.color = colors[Math.floor(Math.random() * colors.length)];
+});
+
+button.addEventListener("click", function() {
+  var text = input.value;
+  message.classList.add("message-alert");
+  if (text.length < 5) {
+    message.innerText = "Insufficient input detected.";
+  } else if (text.length < 12) {
+    message.innerText = "Input unclear. Please try again.";
+  } else {
+    message.innerText = "Accepted. Possibly.";
+  }
+  processingScreen.classList.remove("hidden");
+  setTimeout(function() {
+    processingScreen.classList.add("hidden");
+    popupAd.classList.remove("hidden");
+  }, 2000);
+});
+
+closeAd.addEventListener("click", function() {
+  popupAd.classList.add("hidden");
+});
+
+var pwInput = document.getElementById("pwInput");
+var pwBtn = document.getElementById("pwBtn");
+var pwRequirement = document.getElementById("pwRequirement");
+var pwMessage = document.getElementById("pwMessage");
+
+var pwRules = [
+  { check: function(v) { return v.length >= 8; }, text: "● Must be at least 8 characters" },
+  { check: function(v) { return v.length >= 12; }, text: "● Now it needs at least 12 characters" },
+  { check: function(v) { return /[A-Z]/.test(v); }, text: "● Add an uppercase letter" },
+  { check: function(v) { return /[0-9]/.test(v); }, text: "● Add a number too" },
+  { check: function(v) { return /[!@#$%]/.test(v); }, text: "● Special character required (!@#$%)" },
+  { check: function() { return false; }, text: "● This field does not accept valid passwords." }
+];
+
+var pwRuleIndex = 0;
+
+pwInput.addEventListener("input", function() {
+  var val = pwInput.value;
+  if (pwRuleIndex < pwRules.length - 1 && pwRules[pwRuleIndex].check(val)) {
+    pwRuleIndex++;
+    pwRequirement.innerText = pwRules[pwRuleIndex].text;
+    pwMessage.innerText = "Almost... keep going.";
+  }
+});
+
+pwBtn.addEventListener("click", function() {
+  pwMessage.innerText = pwRuleIndex >= pwRules.length - 1
+    ? "Password rejected. Please start over."
+    : "Requirements updated. Please try again.";
+  pwRuleIndex = 0;
+  pwInput.value = "";
+  pwRequirement.innerText = pwRules[0].text;
+});
+
+var slider = document.getElementById("ratingSlider");
+var starDisplay = document.getElementById("starDisplay");
+var sliderLabel = document.getElementById("sliderLabel");
+var ratingBtn = document.getElementById("ratingBtn");
+var ratingMsg = document.getElementById("ratingMsg");
+
+var stars = ["★☆☆☆☆","★★☆☆☆","★★★☆☆","★★★★☆","★★★★★"];
+var labels = [
+  "1 / 5 — That bad, huh.",
+  "2 / 5 — We expected this.",
+  "3 / 5 — Acceptable, we guess.",
+  "4 / 5 — Really? You sure?",
+  "5 / 5 — We don't believe you."
+];
+
+slider.addEventListener("input", function() {
+  var val = parseInt(slider.value) - 1;
+  starDisplay.innerText = stars[val];
+  sliderLabel.innerText = labels[val];
+});
+
+var escapeTimer = null;
+slider.addEventListener("mousedown", function() {
+  escapeTimer = setInterval(function() {
+    var current = parseInt(slider.value);
+    if (current > 2) {
+      slider.value = current - 1;
+      slider.dispatchEvent(new Event("input"));
+    }
+  }, 600);
+});
+document.addEventListener("mouseup", function() { clearInterval(escapeTimer); });
+
+var ratingAttempts = 0;
+var ratingResponses = [
+  "Rating recorded. (It wasn't.)",
+  "We've adjusted your rating to something more appropriate.",
+  "Your opinion has been noted and disregarded.",
+  "Rating submitted. Our algorithm disagreed and changed it.",
+  "Thank you for your feedback. It will not be used."
+];
+
+ratingBtn.addEventListener("click", function() {
+  ratingMsg.innerText = ratingResponses[ratingAttempts % ratingResponses.length];
+  ratingAttempts++;
+  var newVal = Math.floor(Math.random() * 3) + 1;
+  slider.value = newVal;
+  slider.dispatchEvent(new Event("input"));
+});
+  </script>
+</body>
+</html>
